@@ -1,0 +1,14 @@
+:root {
+  color-scheme: light dark;
+  --vscode-foreground: var(--foreground, CanvasText); --vscode-editor-background: var(--background, Canvas);
+  --vscode-descriptionForeground: var(--muted-foreground, GrayText); --vscode-panel-border: color-mix(in srgb, CanvasText 24%, Canvas);
+  --vscode-input-foreground: CanvasText; --vscode-input-background: Canvas; --vscode-dropdown-foreground: CanvasText; --vscode-dropdown-background: Canvas;
+  --vscode-button-secondaryBackground: color-mix(in srgb, CanvasText 9%, Canvas); --vscode-button-secondaryForeground: CanvasText;
+  --vscode-button-secondaryHoverBackground: color-mix(in srgb, CanvasText 17%, Canvas);
+  --vscode-button-background: #345baf; --vscode-button-foreground: white; --vscode-button-hoverBackground: #26498f;
+  --vscode-focusBorder: #688de6; --vscode-textLink-foreground: LinkText; --vscode-errorForeground: #c45043;
+}
+nav { max-width: 760px; margin: auto; display: flex; padding: 12px clamp(16px, 4vw, 38px) 0; border-bottom: 1px solid var(--vscode-panel-border); }
+nav button { color: inherit; background: transparent; border: 0; border-radius: 0; }
+nav button[aria-pressed=true] { box-shadow: inset 0 -2px var(--vscode-focusBorder); }
+#worker-status { margin-top: 14px; }

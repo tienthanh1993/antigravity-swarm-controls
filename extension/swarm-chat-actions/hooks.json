@@ -1,0 +1,11 @@
+{
+  "swarm-chat-actions": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node chat-actions.cjs",
+        "timeout": 5
+      }
+    ]
+  }
+}

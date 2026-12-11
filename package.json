@@ -1,0 +1,106 @@
+{
+  "name": "antigravity-swarm-controls",
+  "displayName": "Antigravity Swarm Controls",
+  "description": "Configure chat providers, worker models and thinking effort in the Antigravity app and IDE. Open the active Swarm board in its native pane.",
+  "version": "2.0.1",
+  "publisher": "local-workspace",
+  "private": true,
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tienthanh1993/antigravity-swarm-controls.git"
+  },
+  "engines": {
+    "vscode": "^1.100.0",
+    "node": ">=22.13.0"
+  },
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "onUri"
+  ],
+  "main": "./extension/activate.cjs",
+  "categories": [
+    "Other"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "localSwarmPreview.open",
+        "title": "Open the Swarm UI",
+        "category": "Antigravity",
+        "icon": "$(organization)"
+      },
+      {
+        "command": "localSwarmControls.configureModels",
+        "title": "Configure Swarm Models",
+        "category": "Antigravity",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "localSwarmControls.configureNewWorkers",
+        "title": "Configure New Swarm Workers",
+        "category": "Antigravity"
+      },
+      {
+        "command": "localSwarmControls.configureProviders",
+        "title": "Configure Custom Providers",
+        "category": "Antigravity",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "localSwarmControls.openBoardById",
+        "title": "Open Swarm Board by Chat ID",
+        "category": "Antigravity"
+      },
+      {
+        "command": "localSwarmControls.setup",
+        "title": "Set Up Native Swarm Integration",
+        "category": "Antigravity"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "localSwarmPreview.open",
+          "when": "view == antigravity.panel",
+          "group": "navigation@3"
+        },
+        {
+          "command": "localSwarmControls.configureModels",
+          "when": "view == antigravity.panel",
+          "group": "navigation@4"
+        },
+        {
+          "command": "localSwarmControls.configureProviders",
+          "when": "view == antigravity.panel",
+          "group": "navigation@5"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "npm --prefix adapter run build",
+    "test": "node --test test/*.test.cjs",
+    "package": "node scripts/package.mjs",
+    "test:package": "node scripts/test-package.mjs"
+  },
+  "dependencies": {
+    "@electron/asar": "4.3.0",
+    "electron-log": "5.4.3",
+    "typescript": "6.0.3"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1"
+  }
+}

@@ -1,0 +1,14 @@
+Antigravity Swarm Controls
+
+The native model adapter in adapter/ incorporates antigravity-add-model by
+Vahap Ogut and contributors, under the Apache License, Version 2.0.
+Upstream: https://github.com/vahapogut/antigravity-add-model
+Base revision: edc73d31f87074da982827762a38c43259e8ce8d
+Local changes cover worker routing, per-turn token budgeting, model metadata
+and ChatGPT account transport. See adapter/LICENSE.
+
+The optional gateway's upstream notices are in adapter/gateway/UPSTREAM.md
+and adapter/gateway/LICENSE.upstream. The packaged ChatGPT verifier includes
+jose by Filip Skokan under its MIT license, embedded in the compiled module.
+electron-log includes its own license. The IDE and its native Swarm viewer
+are supplied by the user's installation of Google Antigravity.

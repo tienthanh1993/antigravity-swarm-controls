@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src {{source}}; script-src 'nonce-{{nonce}}'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{css}}">
+  <title>Custom Providers</title>
+</head>
+<body>
+  <main>
+    <header>
+      <div><h1 tabindex="-1" id="pageTitle">Custom Providers</h1><p id="totals" class="muted" aria-live="polite">Loading connections…</p></div>
+      <button id="add" class="secondary" type="button" disabled>Custom endpoint</button>
+    </header>
+    <section class="quick" aria-labelledby="quickTitle"><h2 id="quickTitle">Connect a service</h2><div id="quick"></div></section>
+    <div class="chooser">
+      <label for="connections">Saved connection</label>
+      <div class="inline"><select id="connections" disabled></select><button id="refresh" class="secondary" type="button">Refresh</button></div>
+    </div>
+    <p id="notice" role="status" aria-live="polite" hidden></p>
+    <button id="stopLogin" type="button" class="secondary" hidden>Cancel sign-in</button>
+    <form id="editor" autocomplete="off" hidden>
+      <fieldset id="fields">
+        <div class="heading"><h2 id="title">Connection settings</h2><p id="scope" class="muted"></p></div>
+        <div id="accessRow" class="field" hidden>
+          <div class="method" role="group" aria-label="Connection method">
+            <button type="button" id="chatgptAccount" class="secondary" hidden>ChatGPT account</button>
+            <button type="button" id="direct" class="secondary">Direct API key</button>
+            <button type="button" id="googleAccount" class="secondary" hidden>Google account</button>
+            <button type="button" id="account" class="secondary">OpenRouter account</button>
+          </div>
+        </div>
+        <div class="field" id="planProfileRow" hidden><label for="planProfile">ChatGPT account</label><select id="planProfile"></select></div>
+        <details id="connectionDetails" open><summary id="connectionSummary" hidden>Connection settings</summary>
+        <div class="field" id="nameRow" hidden><label for="label">Provider name</label><input id="label" type="text" placeholder="Name shown in the model picker"></div>
+        <div class="grid" id="protocolRow">
+          <div class="field"><label for="preset">Provider preset</label><select id="preset"></select></div>
+          <div class="field"><label for="format">API format</label><select id="format"></select></div>
+        </div>
+        <div class="field" id="endpointRow">
+          <label for="endpoint">API endpoint</label><input id="endpoint" type="url" spellcheck="false" placeholder="https://api.example.com/v1/responses">
+          <small id="hiddenParams" hidden>Saved query parameters are hidden. Leaving this address as shown keeps them.</small>
+        </div>
+        </details>
+        <div class="field" id="keyRow">
+          <div class="model-label"><label for="key">API key</label><button id="keys" class="link" type="button" hidden>Get API key</button></div>
+          <input id="key" type="password" autocomplete="new-password" spellcheck="false">
+          <label id="clearRow" class="check" hidden><input id="clear" type="checkbox">Remove saved API keys</label>
+        </div>
+        <details id="inventory" hidden>
+          <summary id="inventoryTitle">Configured models</summary>
+          <ul id="models"></ul>
+          <button id="append" class="secondary" type="button">Add models to this connection</button>
+        </details>
+        <div id="newModels" hidden>
+          <div class="field" id="filterRow" hidden><label for="filter">Filter discovered models</label><input id="filter" type="search" placeholder="Search model IDs"></div>
+          <div class="field"><div class="model-label"><label for="modelIds">Upstream model IDs</label><button id="fetch" class="secondary" type="button">Fetch models</button></div>
+            <textarea id="modelIds" rows="3" spellcheck="false" aria-describedby="idsHelp"></textarea>
+            <small id="idsHelp">Leave empty to import the service’s catalog, or enter one model ID per line.</small>
+            <small id="limitNote" hidden></small>
+          </div>
+          <details id="parameters">
+            <summary>Model limits and thinking effort</summary>
+            <div class="grid">
+              <div class="field"><label for="context">Context window</label><input id="context" type="number" min="1" step="1" placeholder="Provider default"></div>
+              <div class="field"><label for="output">Max output tokens</label><input id="output" type="number" min="1" step="1" placeholder="Provider default"></div>
+            </div>
+            <fieldset class="efforts"><legend>Supported thinking efforts</legend><div id="levels"></div></fieldset>
+            <div id="defaultRow" class="field" hidden><label for="defaultEffort">Default effort</label><select id="defaultEffort"></select></div>
+          </details>
+        </div>
+        <div class="actions"><button id="save" class="primary" type="submit">Save changes</button><button id="preview" class="secondary" type="button" hidden>Preview models</button><button id="nativePicker" class="secondary" type="button" hidden>Open chat model picker</button><button id="planReconnect" class="secondary" type="button" hidden>Reconnect account</button><button id="planUsage" class="secondary" type="button" hidden>Manage usage</button><button id="planLogout" class="secondary" type="button" hidden>Sign out</button><button id="cancel" class="secondary" type="button" hidden>Cancel</button></div>
+      </fieldset>
+    </form>
+  </main>
+  <script nonce="{{nonce}}" src="{{js}}"></script>
+</body>
+</html>

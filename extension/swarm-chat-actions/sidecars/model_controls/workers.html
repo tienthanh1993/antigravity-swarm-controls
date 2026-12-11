@@ -1,0 +1,12 @@
+<main id="workers" hidden>
+  <header><div><h1>Swarm Models</h1><p class="muted">Choose defaults for newly started workers.</p></div></header>
+  <form id="worker-form">
+    <fieldset id="worker-fields" disabled>
+      <div class="field"><label for="worker-role">Worker role</label><select id="worker-role"></select></div>
+      <div class="field"><label for="worker-model">Model</label><select id="worker-model"></select></div>
+      <div class="field" id="worker-effort-row" hidden><label for="worker-effort">Thinking effort</label><select id="worker-effort"></select></div>
+      <button class="primary" type="submit">Save worker defaults</button>
+    </fieldset>
+  </form>
+  <p id="worker-status" role="status"></p>
+</main>

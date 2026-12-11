@@ -1,0 +1,10 @@
+{
+  "command": "node",
+  "args": ["main.mjs"],
+  "restart_policy": "always",
+  "display_name": "Custom Providers",
+  "description": "Connect model providers and select the model and effort for new Swarm workers.",
+  "has_web_ui": true,
+  "agent_permissions": {"allows_user_interactions": false},
+  "ui_config": {"display_name":"Custom Providers","views":[{"path":"/","entrypoint":"SIDECAR_UI_ENTRYPOINT_AUX_PANE","title":"Custom Providers"}]}
+}

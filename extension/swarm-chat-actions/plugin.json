@@ -1,0 +1,7 @@
+{
+  "name": "swarm-chat-actions",
+  "displayName": "Antigravity Swarm Controls",
+  "version": "2.0.1",
+  "description": "Open the Swarm board, choose new-worker models and configure custom providers from the coordinator chat.",
+  "author": "Local Workspace"
+}
